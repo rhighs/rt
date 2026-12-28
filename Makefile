@@ -1,5 +1,5 @@
 CC	     := g++
-CXXFLAGS := -pedantic-errors -Wall -Wextra -Werror
+CXXFLAGS := -O2 -Wall -Wextra
 LDFLAGS  := -L/usr/lib -lstdc++
 BUILD    := ./build
 OBJ_DIR  := $(BUILD)/objects
@@ -12,7 +12,7 @@ SRC_FILES = ./src/main.cpp
 O_FILES = $(SRC_FILES:%.cc=%.o)
 
 all:
-	$(CC) $(INCLUDE) $(LDFLAGS) $(SRC_FILES) -o ${TARGET}
+	$(CC) $(CXXFLAGS) $(INCLUDE) $(LDFLAGS) $(SRC_FILES) -o ${TARGET}
 
 clean:
 	$(RM) $(TARGET)
